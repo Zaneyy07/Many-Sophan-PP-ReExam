@@ -1,0 +1,149 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+    <div class="top-up">
+        <div class="container">
+            <div class="page">
+                <div class="head">
+                    <div class="profile">
+                        <div class="game-image">
+                            <img src="{{ url_for('static', filename='images/games/' ~ game.GameThumbnail) }}">
+                            <div class="sub-image">
+                                <img src="{{ url_for('static', filename='images/flags/' ~ game.region.RegionFlag) }}">
+                            </div>
+                        </div>
+                        <div class="game-detail">
+                            <div class="title">{{ game.GameName }}</div>
+                            <div class="description">
+                                <ul>
+                                    <li><i class="fi fi-rr-check-circle"></i> Fast and instant top-up</li>
+                                    <li><i class="fi fi-rr-check-circle"></i> Safe transactions with secure payment methods</li>
+                                    <li><i class="fi fi-rr-check-circle"></i> Best prices with smooth and reliable processing</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="add-to-cart-btn">
+                            {% if not in_cart %}
+                            <form action="{{ url_for('cart_action') }}" method="POST">
+                                <input type="hidden" name="game_code" value="{{ game.GameCode }}">
+                                <input type="hidden" name="action" value="add">
+                                <button type="submit">
+                                    <i class="fi fi-rr-shopping-cart-add"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+
+                            {% if in_cart %}
+                            <form action="{{ url_for('cart_action') }}" method="POST">
+                                <input type="hidden" name="game_code" value="{{ game.GameCode }}">
+                                <input type="hidden" name="action" value="remove">
+                                <button type="submit" class="in-cart">
+                                    <i class="fi fi-rr-shopping-cart-check"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="block">
+                        <div class="title">Your Account Info</div>
+                        <div class="account-info">
+                            {% if game.CheckUser == 1 %}
+                                {% include "forms/check_1_form.html" %}
+                            {% elif game.CheckUser == 2 %}
+                                {% include "forms/check_2_form.html" %}
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="block">
+                        <div class="title">Select Package</div>
+                        <div class="grid-item">
+                            {% for package in packages %}
+                            <div class="item">
+                                <input type="hidden" value="{{ package.PackageCode }}" name="package_code">
+                                <input type="hidden" value="{{ package.PackageName }}" name="package_name">
+                                <input type="hidden" value="{{ package.Price }}" name="package_price">
+                                <div class="item-image">
+                                    {% if package.Noted != None %}
+                                        <div class="item-noted">{{ package.Noted }}</div>
+                                    {% endif %}
+                                    <div class="image">
+                                        <img src="{{ url_for('static', filename='images/packages/' ~ package.PackageImage) }}" alt="{{ package.PackageName }}">
+                                    </div>
+                                </div>
+                                <div class="item-detail">
+                                    <div class="item-name">{{ package.PackageName }}</div>
+                                    <div class="item-price">${{ "%.2f"|format(package.Price) }}</div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="block">
+                        <div class="title">Select Payment</div>
+                        <div class="column">
+                            <div class="row">
+                                <div class="payment">
+                                    <input type="hidden" value="abapay" name="abapay">
+                                    <div class="payment-image">
+                                        <img src="{{ url_for('static', filename='images/ic_ABA-PAY_3x.png') }}">
+                                    </div>
+                                    <div class="payment-detail">
+                                        <div class="payment-name">ABA PAY</div>
+                                        <div class="payment-description">Scan to pay with ABA Mobile</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="payment">
+                                    <input type="hidden" value="khqr" name="khqr">
+                                    <div class="payment-image">
+                                        <img src="{{ url_for('static', filename='images/KHQR.png') }}">
+                                    </div>
+                                    <div class="payment-detail">
+                                        <div class="payment-name">KHQR</div>
+                                        <div class="payment-description">Scan to pay with any Banking App</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="foot">
+                    <div class="column">
+                        <div class="row">
+                            <div class="term">
+                                <div class="terms-title">Terms & Conditions</div>
+                                <div class="terms-agreement">
+                                    <div class="terms-checkbox" id="terms-checkbox">
+                                        <i class="fi fi-rr-check"></i>
+                                    </div>
+                                    <p>I agree to the Terms and Conditions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <form id="topup-form" action="{{ url_for('order') }}" method="POST">
+                                <input type="hidden" id="check-terms" name="check_terms">
+                                <input type="hidden" id="check-payment" name="check_payment">
+                                <input type="hidden" id="check-package" name="check_package">
+                                <input type="hidden" name="user_name" id="result-input">
+                                <input type="hidden" name="game_thumbnail" value="{{ game.GameThumbnail }}">
+                                <input type="hidden" name="game_name" value="{{ game.GameName }}">
+                                <div class="package-selected">
+                                    <span class="package-name">No package selected</span>
+                                </div>
+                                <button id="buy-now-btn" class="buy-now-btn" disabled type="button">
+                                    Buy Now - <span class="package-price">$0.00</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% include "components/pop/not-payment-pop.html" %}

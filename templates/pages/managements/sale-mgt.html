@@ -1,0 +1,78 @@
+{% extends "layouts/admin.html" %}
+
+{% block content %}
+
+<div class="admin-header">
+    <div class="title">
+        Sale Management
+    </div>
+
+</div>
+
+<div class="table-wrapper">
+    <table class="game-table">
+        <thead>
+            <tr>
+                <th>Order Code</th>
+                <th>Date</th>
+                <th>Payment</th>
+                <th>Total</th>
+                <th>Packages</th>
+                <th>Status</th>
+                <th class="action-col">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% if orders %}
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.OrderCode }}</td>
+
+                <td>
+                    {{ order.OrderDate.strftime('%Y-%m-%d %H:%M') }}
+                </td>
+
+                <td>{{ order.Payment }}</td>
+
+                <td>${{ "%.2f"|format(order.TotalAmount) }}</td>
+
+                <td>{{ order.details|length }}</td>
+
+                <td>
+                    <span class="badge active">
+                        Completed
+                    </span>
+                </td>
+
+                <td class="action">
+
+                    <a href="{{ url_for('admin_edit_order', order_id=order.OrderID) }}"
+                       class="btn-edit">
+                        Edit
+                    </a>
+
+                    <form action="{{ url_for('admin_delete_order', order_id=order.OrderID) }}"
+                          method="POST"
+                          style="display:inline;"
+                          onsubmit="return confirm('Delete this sale?')">
+                        <button type="submit" class="btn-delete">Delete</button>
+                    </form>
+
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="7" class="empty">
+                    No sales yet
+                </td>
+            </tr>
+        {% endif %}
+
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

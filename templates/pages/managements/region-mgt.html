@@ -1,0 +1,52 @@
+{% extends "layouts/admin.html" %}
+
+{% block content %}
+
+    <div class="admin-header">
+        <div class="title">Region Management</div>
+        <a href="{{ url_for('admin_region_add') }}" class="btn-primary">+ Add Region</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="game-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Flag</th>
+                    <th>Name</th>
+                    <th>Currency</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for region in regions %}
+                <tr>
+                    <td>{{ region.RegionID }}</td>
+                    <td>
+                        <img src="{{ url_for('static', filename='images/flags/' ~ region.RegionFlag) }}"
+                             class="thumb">
+                    </td>
+                    <td>{{ region.RegionName }}</td>
+                    <td>{{ region.CurrencyCode }} ({{ region.CurrencySymbol }})</td>
+                    <td>
+                        {% if region.Status %}
+                            <span class="badge green">Active</span>
+                        {% else %}
+                            <span class="badge red">Disabled</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="action">
+                            <form action="{{ url_for('admin_region_delete', region_id=region.RegionID) }}"
+                                  method="POST" style="display:inline;" onsubmit="return confirm('Delete this region?')" class="delete-form">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "layouts/admin.html" %}
+
+{% block content %}
+
+    <div class="admin-header">
+        <div class="title">Package Management</div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="game-table">
+            <thead>
+                <tr>
+                    <th>Game</th>
+                    <th>Package Count</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for game in games %}
+                <tr class="click-row"
+                    data-url="{{ url_for('admin_game_package_management', game_id=game.GameID) }}">
+
+                    <td>
+                        <div class="game-info">
+                            <img src="{{ url_for('static', filename='images/games/' ~ game.GameThumbnail) }}"
+                                 class="thumb">
+                            <span>{{ game.GameName }}</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="badge green">
+                            {{ game.total_packages }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('admin_game_package_management', game_id=game.GameID) }}"
+                           class="btn-edit">Manage</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}

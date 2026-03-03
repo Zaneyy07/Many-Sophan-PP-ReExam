@@ -1,0 +1,78 @@
+{% extends "layouts/admin.html" %}
+
+{% block content %}
+    <div class="admin-header">
+        <div class="title">Add New Game</div>
+        <a href="{{ url_for('admin_game_management') }}" class="btn-outline">← Back</a>
+    </div>
+
+    <div class="form-wrapper">
+        <form action="{{ url_for('admin_post_game')}}" method="POST" enctype="multipart/form-data" class="game-form">
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Game Name</label>
+                    <input type="text" name="GameName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Game Code</label>
+                    <input type="text" name="GameCode" required>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Region</label>
+                    <select name="RegionID" required>
+                        {% for region in regions %}
+                        <option value="{{ region.RegionID }}">
+                            {{ region.RegionName }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Thumbnail</label>
+                    <input type="file" name="GameThumbnail" accept="image/*" required>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Top Game</label>
+                    <select name="Top">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="Status">
+                        <option value="1">Active</option>
+                        <option value="0">Disabled</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Check User Form</label>
+                <select name="CheckUser">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+
+            <div class="preview-box">
+                <img id="preview-image" src="" class="preview-img">
+            </div>
+
+            <div class="form-action">
+                <button type="submit" class="btn-primary">Save Game</button>
+            </div>
+
+        </form>
+    </div>
+{% endblock %}

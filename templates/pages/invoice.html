@@ -1,0 +1,72 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<div class="invoice">
+    <div class="container">
+        <div class="page">
+
+            <div class="block invoice-box">
+
+                <div class="invoice-header">
+                    <div class="left">
+                        <div class="store-name">LIM STORE</div>
+                        <div class="invoice-id">Invoice ID: {{ order.order_code }}</div>
+                    </div>
+                    <div class="right success-status">
+                        Payment Successful
+                    </div>
+                </div>
+
+                <div class="invoice-info">
+                    <div class="info-item">
+                        <div class="label">User Name</div>
+                       <div class="value">{{ order.user_name }}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="label">Payment Method</div>
+                        <div class="value">{{ order.payment }}</div>
+                    </div>
+                </div>
+
+                <div class="invoice-section">
+                    <div class="section-title">Top-up Details</div>
+
+                    <div class="game-item">
+                        <div class="game-image">
+                            <img src="{{ url_for('static', filename='images/games/' ~ order.game_thumbnail) }}">
+                        </div>
+
+                        <div class="game-details">
+                            <div class="game-name">{{ order.game_name }}</div>
+                            <div class="package">
+                                <div class="game-name">{{ order.package_name }}</div>
+                            </div>
+                        </div>
+
+                       <div class="price">${{ order.price }}</div>
+                    </div>
+                </div>
+
+                <div class="invoice-total">
+                    <div class="row">
+                        <span>Subtotal</span>
+                        <span>${{ order.price }}</span>
+                    </div>
+                    <div class="row total">
+                        <span>Total Paid</span>
+                        <span>${{ order.price }}</span>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="invoice-footer">
+                    Thank you for your purchase. Your diamonds have been delivered successfully.
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

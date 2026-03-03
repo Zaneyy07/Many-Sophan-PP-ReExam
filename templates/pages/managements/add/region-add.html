@@ -1,0 +1,51 @@
+{% extends "layouts/admin.html" %}
+
+{% block content %}
+
+<div class="admin-header">
+    <div class="title">Add New Region</div>
+    <a href="{{ url_for('admin_region_management') }}" class="btn-outline">← Back</a>
+</div>
+
+<div class="form-wrapper">
+    <form action="{{ url_for('admin_post_region') }}" method="POST" enctype="multipart/form-data" class="game-form">
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Region Name</label>
+                <input type="text" name="RegionName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Currency Code</label>
+                <input type="text" name="CurrencyCode" required>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Currency Symbol</label>
+                <input type="text" name="CurrencySymbol" required>
+            </div>
+
+            <div class="form-group">
+                <label>Flag</label>
+                <input type="file" name="RegionFlag" accept="image/*" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <select name="Status">
+                <option value="1">Active</option>
+                <option value="0">Disabled</option>
+            </select>
+        </div>
+
+        <div class="form-action">
+            <button type="submit" class="btn-primary">Save Region</button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

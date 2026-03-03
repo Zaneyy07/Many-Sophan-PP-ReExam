@@ -1,0 +1,78 @@
+{% extends "layouts/admin.html" %}
+{% block content %}
+
+<div class="admin-header">
+    <div class="title">
+        Add Package - {{ game.GameName }}
+    </div>
+    <a href="{{ url_for('admin_game_package_management', game_id=game.GameID) }}"
+       class="btn-outline">
+        ← Back
+    </a>
+</div>
+
+<div class="form-wrapper">
+    <form action="{{ url_for('admin_post_package', game_id=game.GameID) }}"
+          method="POST"
+          enctype="multipart/form-data"
+          class="game-form">
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Package Name</label>
+                <input type="text" name="PackageName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Package Code</label>
+                <input type="text" name="PackageCode">
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Diamonds</label>
+                <input type="number" name="Diamonds" required>
+            </div>
+
+            <div class="form-group">
+                <label>Price</label>
+                <input type="number" step="0.01" name="Price" required>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Initial Stock</label>
+                <input type="number" name="Stock" value="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select name="Status">
+                    <option value="1">Active</option>
+                    <option value="0">Disabled</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Noted</label>
+            <input type="text" name="Noted">
+        </div>
+
+        <div class="form-group">
+            <label>Package Image</label>
+            <input type="file" name="PackageImage" accept="image/*" required>
+        </div>
+
+        <div class="form-action">
+            <button type="submit" class="btn-primary">
+                Save Package
+            </button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

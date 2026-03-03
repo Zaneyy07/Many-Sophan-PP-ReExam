@@ -1,0 +1,28 @@
+<div class="normal-list">
+    <div class="container">
+        <div class="page">
+            <div class="head">
+                <div class="title">Other Games</div>
+                <div class="sub-title">Explore more games available for top-up</div>
+            </div>
+            <div class="grid-list">
+                {% for normal_game in normal_games %}
+                    <a href="{{ url_for('top_up_page', game_id=normal_game.GameID) }}" class="game">
+                        <div class="game-image">
+                            <div class="main-image">
+                                <img src="{{ url_for('static', filename='images/games/' ~ normal_game.GameThumbnail) }}">
+                            </div>
+                            <div class="sub-image">
+                                <img src="{{ url_for('static', filename='images/flags/' ~ normal_game.region.RegionFlag) }}">
+                            </div>
+                        </div>
+                        <div class="game-label">
+                            {{ normal_game.GameName }}
+                        </div>
+                        <h4>Top-up now</h4>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

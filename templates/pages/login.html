@@ -1,0 +1,31 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+    <div class="login">
+        <div class="container">
+            <div class="page">
+                <div class="login-content">
+                    <form action="{{ url_for('admin_login_post') }}" method="POST" class="col">
+                        <header>Login</header>
+                        <div class="form-item">
+                            <span >Email</span>
+                            <input type="email" name="email" id="email"  required>
+                        </div>
+                        <div class="form-item">
+                            <span>Password</span>
+                            <input type="password" name="password" id="password" required>
+                        </div>
+                        <div class="login-info">
+                            <label>Email: <span>admin@gmail.com</span></label>
+                            <label>Password: <span>123</span></label>
+                        </div>
+                        <button class="btn" type="submit">
+                            Login
+                            <i class="fi fi-rr-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

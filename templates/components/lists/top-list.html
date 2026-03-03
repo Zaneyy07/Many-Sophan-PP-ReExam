@@ -1,0 +1,28 @@
+<div class="top-list">
+    <div class="container">
+        <div class="page">
+            <div class="head">
+                <div class="title">Popular Games</div>
+                <div class="sub-title">Top trending games for quick top-up</div>
+            </div>
+            <div class="grid-list">
+                {% for top_game in top_games %}
+                    <a href="{{ url_for('top_up_page', game_id=top_game.GameID) }}" class="game">
+                        <div class="game-image">
+                            <div class="main-image">
+                                <img src="{{ url_for('static', filename='images/games/' ~ top_game.GameThumbnail) }}">
+                            </div>
+                            <div class="sub-image">
+                                <img src="{{ url_for('static', filename='images/flags/' ~ top_game.region.RegionFlag) }}">
+                            </div>
+                        </div>
+                        <div class="game-label">
+                            {{ top_game.GameName }}
+                        </div>
+                        <h4>Top-up now</h4>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

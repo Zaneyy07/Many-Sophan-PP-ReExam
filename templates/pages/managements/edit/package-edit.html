@@ -1,0 +1,96 @@
+{% extends "layouts/admin.html" %}
+{% block content %}
+
+<div class="admin-header">
+    <div class="title">
+        Edit Package - {{ game.GameName }}
+    </div>
+    <a href="{{ url_for('admin_game_package_management', game_id=game.GameID) }}"
+       class="btn-outline">
+        ← Back
+    </a>
+</div>
+
+<div class="form-wrapper">
+    <form action="{{ url_for('admin_update_package', package_id=package.PackageID) }}"
+          method="POST"
+          enctype="multipart/form-data"
+          class="game-form">
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Package Name</label>
+                <input type="text" name="PackageName"
+                       value="{{ package.PackageName }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Package Code</label>
+                <input type="text" name="PackageCode"
+                       value="{{ package.PackageCode }}">
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Diamonds</label>
+                <input type="number" name="Diamonds"
+                       value="{{ package.Diamonds }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Price</label>
+                <input type="number" step="0.01"
+                       name="Price"
+                       value="{{ package.Price }}" required>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Stock</label>
+                <input type="number"
+                       name="Stock"
+                       value="{{ package.stock.AvailableQuantity if package.stock else 0 }}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select name="Status">
+                    <option value="1"
+                        {% if package.Status %}selected{% endif %}>
+                        Active
+                    </option>
+                    <option value="0"
+                        {% if not package.Status %}selected{% endif %}>
+                        Disabled
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Noted</label>
+            <input type="text"
+                   name="Noted"
+                   value="{{ package.Noted }}">
+        </div>
+
+        <div class="form-group">
+            <label>Change Image</label>
+            <input type="file"
+                   name="PackageImage"
+                   accept="image/*">
+        </div>
+
+        <div class="form-action">
+            <button type="submit" class="btn-primary">
+                Update Package
+            </button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

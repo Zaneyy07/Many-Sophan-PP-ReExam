@@ -1,0 +1,14 @@
+<div class="header">
+    <div class="container">
+        <div class="page top-header">
+            <div class="brand-logo">
+                <a href="{{ url_for('index') }}">Top-up</a>
+            </div>
+            {% if not request.path.startswith('/admin') %}
+            <div class="fav-cart">
+                <i class="fi fi-rr-shopping-cart"></i>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

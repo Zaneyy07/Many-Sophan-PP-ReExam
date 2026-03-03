@@ -1,0 +1,61 @@
+{% extends "layouts/admin.html" %}
+
+{% block content %}
+    <div class="admin-header">
+        <div class="title">Game Management</div>
+        <a href="{{ url_for('admin_game_add') }}" class="btn-primary">+ Add Game</a>
+    </div>
+    <div class="table-wrapper">
+        <table class="game-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Thumbnail</th>
+                    <th>Name</th>
+                    <th>Code</th>
+                    <th>Region</th>
+                    <th>Top</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for game in games %}
+                <tr>
+                    <td>{{ game.GameID }}</td>
+                    <td>
+                        <img src="{{ url_for('static', filename='images/games/' ~ game.GameThumbnail) }}" class="thumb">
+                    </td>
+                    <td>{{ game.GameName }}</td>
+                    <td>{{ game.GameCode }}</td>
+                    <td>{{ game.region.RegionName }}</td>
+                    <td>
+                        {% if game.Top == 1 %}
+                            <span class="badge green">Top</span>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if game.Status %}
+                            <span class="badge green">Active</span>
+                        {% else %}
+                            <span class="badge red">Disabled</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="action">
+                            <a href="{{ url_for('admin_game_edit', game_id=game.GameID) }}" class="btn-edit">
+                                Edit
+                            </a>
+                            <form action="{{ url_for('admin_game_delete', game_id=game.GameID) }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this game?')">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

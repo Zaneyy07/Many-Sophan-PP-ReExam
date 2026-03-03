@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{{ title }}</title>
+
+    <!--  style  -->
+    {% include "shares/style.html" %}
+    <!--  font  -->
+    {% include "shares/font.html" %}
+    <!--  icon  -->
+    {% include "shares/icon.html" %}
+
+</head>
+<body>
+
+    <!--  header  -->
+    <div class="header admin-header">
+        <div class="container">
+            <div class="page top-header">
+                <div class="brand-logo">
+                    <a href="{{ url_for('index') }}">Top-up</a>
+                </div>
+                <div class="admin-nav">
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('admin_sale_management') }}">
+                                Sale
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('admin_game_management') }}">Game</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('admin_region_management') }}">Region</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('admin_package_management') }}">Package</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('admin_logout') }}" style="color: #d11a2a;">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--  content  -->
+    <div class="admin-content">
+        <div class="container">
+            <div class="page">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+
+    <!--  footer  -->
+    {% include "layouts/footer.html" %}
+
+    <!--  script  -->
+    {% include "shares/app.html" %}
+
+</body>
+</html>
